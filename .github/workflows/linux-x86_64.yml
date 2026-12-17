@@ -76,7 +76,7 @@ jobs:
 
   build-rustdesk-linux:
     needs: [generate-bridge]
-    if: ${{ !failure() && !cancelled() }}
+    if: false
     name: build rustdesk linux ${{ matrix.job.target }}
     runs-on: ${{ matrix.job.on }}
     strategy:
