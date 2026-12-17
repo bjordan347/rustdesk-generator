@@ -1,4 +1,4 @@
-#!/bin/bash
+  #!/bin/bash
 set -euo pipefail
 
 # Fetch custom client configuration from the console API.
