@@ -37,9 +37,10 @@ else
 fi
 
 # Extract logo list and download each logo
-LOGOS=$(echo "${CONFIG_RESPONSE}" | python3 -c "import json,sys; logos=json.load(sys.stdin).get('logos',[]); sys.stdout.write('\n'.join(logos))")
+LOGOS=$(echo "${CONFIG_RESPONSE}" | python3 -c "import json,sys; logos=json.load(sys.stdin).get('logos',[]); sys.stdout.write('\n'.join(logos))" | tr -d '\r')
 if [ -n "${LOGOS}" ]; then
   for LOGO in ${LOGOS}; do
+    LOGO="${LOGO//$'\r'/}"
     LOGO_URL="${BACKEND_URL}/logo/${LOGO}"
     curl -fsS -H "X-Build-Token: ${BUILD_TOKEN}" -o "${OUTPUT_DIR}/logos/${LOGO}" "${LOGO_URL}"
     echo "Downloaded logo: ${LOGO}"
